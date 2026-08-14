@@ -9,6 +9,7 @@ import {
   calcularResumenTablero,
 } from '../calculations.js';
 import { barraProgreso } from '../components/progress.js';
+import { abrirModalNuevoBinomio } from '../components/modal-nuevo-binomio.js';
 
 function tarjetaKpi(label, valor) {
   return `
@@ -58,8 +59,13 @@ export function render(root) {
   const resumen = calcularResumenTablero(binomios);
 
   root.innerHTML = `
-    <h1 class="page-title">Tablero consolidado</h1>
-    <p class="page-subtitle">Panorama de egreso seguro de todos los binomios madre-hijo activos.</p>
+    <div class="dashboard-header">
+      <div>
+        <h1 class="page-title">Tablero consolidado</h1>
+        <p class="page-subtitle">Panorama de egreso seguro de todos los binomios madre-hijo activos.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="boton-nuevo-binomio">+ Nuevo binomio</button>
+    </div>
 
     <div class="grid grid-kpis section-block">
       ${tarjetaKpi('Binomios activos', resumen.activos)}
@@ -92,6 +98,8 @@ export function render(root) {
       <p id="mensaje-vacio" class="empty-state" hidden>No se encontraron binomios con ese documento.</p>
     </div>
   `;
+
+  root.querySelector('#boton-nuevo-binomio').addEventListener('click', abrirModalNuevoBinomio);
 
   root.querySelectorAll('#cuerpo-tabla tr').forEach((fila) => {
     const ir = () => { location.hash = `#/paciente/${fila.dataset.id}/ruta`; };

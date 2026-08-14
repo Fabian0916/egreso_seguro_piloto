@@ -4,7 +4,7 @@
 // mutación se refleja de inmediato en localStorage (marcar un ítem, validar
 // un rol, autorizar un egreso, cambiar de rol activo).
 
-import { crearDatosSemilla, ROL_POR_DEFECTO } from './seed-data.js';
+import { crearDatosSemilla, construirChecklistVacio, ROL_POR_DEFECTO } from './seed-data.js';
 
 const CLAVE_ALMACENAMIENTO = 'egresoSeguro:v1';
 
@@ -83,6 +83,66 @@ export function actualizarBinomio(id, mutador) {
   mutador(binomio);
   persistir();
   notificar();
+}
+
+// Siguiente id consecutivo libre con el mismo patrón "b<n>" de la semilla
+// (b1..b6), evitando colisión sin importar cuántos binomios se hayan creado.
+function generarIdBinomio() {
+  const numeros = estado.binomios
+    .map((b) => Number((b.id.match(/^b(\d+)$/) || [])[1]))
+    .filter((n) => !Number.isNaN(n));
+  const siguiente = (numeros.length ? Math.max(...numeros) : 0) + 1;
+  return `b${siguiente}`;
+}
+
+function fechaMasUnDia(fechaHoraISO) {
+  const fecha = new Date(fechaHoraISO);
+  fecha.setDate(fecha.getDate() + 1);
+  return fecha.toISOString().slice(0, 10);
+}
+
+// Registra un binomio nuevo (madre + recién nacido/s) con el checklist de
+// las 10 secciones completamente vacío. `datos` trae lo capturado en el
+// formulario del Tablero; los campos opcionales que no se hayan llenado
+// quedan con un valor por defecto razonable.
+export function crearBinomio(datos) {
+  const id = generarIdBinomio();
+  const binomio = {
+    id,
+    hcMadre: datos.hcMadre,
+    nombreMadre: datos.nombreMadre,
+    documentoMadre: datos.documentoMadre,
+    hcRN: datos.hcRN,
+    sexoRN: datos.sexoRN,
+    fechaHoraParto: datos.fechaHoraParto,
+    tipoParto: datos.tipoParto || 'Vaginal',
+    semanasGestacion: datos.semanasGestacion || 39,
+    eps: datos.eps || 'Por confirmar',
+    acompanante: datos.acompanante || 'Por registrar',
+    camaHabitacion: datos.camaHabitacion,
+    fechaPrevistaEgreso: datos.fechaPrevistaEgreso || fechaMasUnDia(datos.fechaHoraParto),
+    fechaRealEgreso: null,
+    embarazoMultiple: datos.embarazoMultiple ?? datos.hcRN.length > 1,
+    rhCandidata: Boolean(datos.rhCandidata),
+    rechazoVacunacion: Boolean(datos.rechazoVacunacion),
+    tipoLactancia: datos.tipoLactancia || 'LM exclusiva',
+    horaOrdenMedica: datos.horaOrdenMedica || null,
+    horaEgresoReal: null,
+    retraso: false,
+    checklist: construirChecklistVacio(),
+    autorizacion: { autorizado: false, fecha: null, hora: null },
+  };
+  estado.binomios.push(binomio);
+  persistir();
+  notificar();
+  return id;
+}
+
+// Comparación insensible a mayúsculas/espacios, para evitar registrar dos
+// veces a la misma madre desde el formulario de nuevo binomio.
+export function existeDocumentoMadre(documento) {
+  const normalizado = documento.trim().toLowerCase();
+  return estado.binomios.some((b) => b.documentoMadre.trim().toLowerCase() === normalizado);
 }
 
 export function restaurarDatosEjemplo() {
