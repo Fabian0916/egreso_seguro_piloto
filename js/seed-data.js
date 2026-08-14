@@ -325,7 +325,8 @@ function estadoItemCompleto(tipo) {
 }
 
 // Construye el checklist vacío completo (todas las secciones/grupos) para un binomio.
-function construirChecklistVacio() {
+// Exportada para que state.js la reutilice al registrar un binomio nuevo desde la UI.
+export function construirChecklistVacio() {
   const checklist = {};
   for (const seccion of SECCIONES) {
     for (const grupo of seccion.grupos) {
