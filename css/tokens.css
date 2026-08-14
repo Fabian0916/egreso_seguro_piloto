@@ -1,0 +1,41 @@
+/* Variables de diseño (design tokens) — Egreso Seguro FSFB
+   Ver sección 8 del brief: estos valores son fijos, no se deben improvisar
+   otros colores en el resto de la app. */
+
+:root {
+  /* Superficies */
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+
+  /* Texto */
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+
+  /* Bordes y grilla */
+  --border: rgba(11, 11, 11, 0.10);
+  --grid: #e1e0d9;
+
+  /* Marca / acciones */
+  --blue: #2a78d6;
+  --blue-dark: #184f95;
+  --blue-bg: #eaf2fb;
+
+  /* Estados (siempre acompañados de texto/ícono, nunca solo color) */
+  --good: #0ca30c;
+  --good-bg: #e6f7e6;
+  --warning: #fab219;
+  --warning-bg: #fff4e0;
+  --critical: #d03b3b;
+  --critical-bg: #fbe8e8;
+  --neutral: #898781;
+  --neutral-bg: #eeeeec;
+
+  /* Geometría */
+  --radius-card: 12px;
+  --radius-chip: 8px;
+  --shadow-card: 0 1px 3px rgba(11, 11, 11, 0.06);
+
+  /* Tipografía */
+  --font-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
