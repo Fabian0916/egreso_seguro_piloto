@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Egreso Seguro — Fundación Santa Fe de Bogotá</title>
+  <meta name="description" content="Prototipo de checklist digital y tablero de indicadores para el egreso seguro del binomio madre-hijo — Ginecobstetricia, FSFB." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="app-header__brand" href="#/tablero" style="text-decoration:none;">
+      <span class="app-header__brand-title">Egreso Seguro</span>
+      <span class="app-header__brand-sub">FSFB · Ginecobstetricia</span>
+    </a>
+
+    <nav class="app-nav" aria-label="Navegación principal">
+      <a href="#/tablero" data-nav-link="#/tablero">Tablero</a>
+      <a href="#/indicadores" data-nav-link="#/indicadores">Indicadores</a>
+    </nav>
+
+    <div class="app-header__actions">
+      <div id="zona-selector-rol"></div>
+      <button id="boton-restaurar" class="btn btn-ghost btn-sm" type="button" title="Restaura los 6 binomios de ejemplo originales">
+        ↺ Restaurar datos de ejemplo
+      </button>
+    </div>
+  </header>
+
+  <main id="vista" class="app-main" aria-live="polite"></main>
+
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <a href="#/tablero" data-nav-link="#/tablero">
+      <span class="bottom-nav__icon" aria-hidden="true">📋</span>
+      Tablero
+    </a>
+    <button type="button" id="boton-nav-ruta">
+      <span class="bottom-nav__icon" aria-hidden="true">🗺️</span>
+      Ruta
+    </button>
+    <a href="#/indicadores" data-nav-link="#/indicadores">
+      <span class="bottom-nav__icon" aria-hidden="true">📊</span>
+      Indicadores
+    </a>
+    <button type="button" id="boton-nav-buscar">
+      <span class="bottom-nav__icon" aria-hidden="true">🔍</span>
+      Buscar
+    </button>
+  </nav>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
