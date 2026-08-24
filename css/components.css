@@ -805,8 +805,19 @@
   flex-wrap: wrap;
 }
 
+.dashboard-header__acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 640px) {
   .dashboard-header {
+    flex-direction: column;
+  }
+
+  .dashboard-header__acciones {
+    width: 100%;
     flex-direction: column;
   }
 

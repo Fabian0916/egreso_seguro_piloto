@@ -26,6 +26,11 @@ en el navegador (`localStorage`).
   Índice Global institucional, a partir del estado real del checklist.
 - Persistencia en `localStorage` del navegador (cada navegador ve solo sus
   propios cambios).
+- Registro de binomios nuevos desde el Tablero (botón "+ Nuevo binomio"),
+  con el checklist de las 10 secciones vacío desde 0%.
+- Descarga de un reporte en CSV (se abre directo en Excel) con los datos y
+  el avance de todos los binomios, desde el botón "Descargar reporte (CSV)"
+  del Tablero.
 - Diseño responsive (celular, tablet, escritorio).
 
 ## Qué NO incluye (fuera de alcance)
@@ -117,6 +122,11 @@ aplican:
   constante ilustrativa (`REINGRESOS_SCORE_ILUSTRATIVO = 90` en
   `seed-data.js`) porque los reingresos ocurren después del egreso, fuera
   del alcance de esta demo.
+- **Reporte CSV**: usa `;` como separador (no `,`), porque Excel en
+  configuración regional es-CO trata la coma como separador decimal y,
+  con `,`, todo el contenido termina apilado en una sola columna. Incluye
+  BOM UTF-8 al inicio del archivo para que tildes y "ñ" se vean bien al
+  abrirlo en Excel (`reporte-csv.js`).
 
 ## Desplegar en Vercel
 

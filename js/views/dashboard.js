@@ -10,6 +10,7 @@ import {
 } from '../calculations.js';
 import { barraProgreso } from '../components/progress.js';
 import { abrirModalNuevoBinomio } from '../components/modal-nuevo-binomio.js';
+import { descargarReporteCSV } from '../reporte-csv.js';
 
 function tarjetaKpi(label, valor) {
   return `
@@ -64,7 +65,10 @@ export function render(root) {
         <h1 class="page-title">Tablero consolidado</h1>
         <p class="page-subtitle">Panorama de egreso seguro de todos los binomios madre-hijo activos.</p>
       </div>
-      <button type="button" class="btn btn-primary" id="boton-nuevo-binomio">+ Nuevo binomio</button>
+      <div class="dashboard-header__acciones">
+        <button type="button" class="btn btn-ghost" id="boton-descargar-reporte">⬇ Descargar reporte (CSV)</button>
+        <button type="button" class="btn btn-primary" id="boton-nuevo-binomio">+ Nuevo binomio</button>
+      </div>
     </div>
 
     <div class="grid grid-kpis section-block">
@@ -100,6 +104,7 @@ export function render(root) {
   `;
 
   root.querySelector('#boton-nuevo-binomio').addEventListener('click', abrirModalNuevoBinomio);
+  root.querySelector('#boton-descargar-reporte').addEventListener('click', () => descargarReporteCSV(binomios));
 
   root.querySelectorAll('#cuerpo-tabla tr').forEach((fila) => {
     const ir = () => { location.hash = `#/paciente/${fila.dataset.id}/ruta`; };
